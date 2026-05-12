@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | WorkNest Interiors</title>
+    <meta name="description" content="Get a quote for our ergonomic workspace solutions.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">WorkNest</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="section section-alt" style="padding-bottom: 2rem;">
+        <div class="container section-header" style="margin-bottom: 0;">
+            <h1>Get a Quote</h1>
+            <p>Tell us what you need and our team will get back to you within 24 hours.</p>
+        </div>
+    </header>
+
+    <!-- Contact Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-container">
+                <div id="successMessage" class="success-message">
+                    Thank you for reaching out to WorkNest Interiors! We have received your inquiry and a member of our team will get back to you within 24 hours.
+                </div>
+
+                <form id="contactForm" action="http://localhost:8080/submit" method="POST">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" class="form-control" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" class="form-control" required placeholder="+91 9876543210">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product">Product of Interest <span class="required">*</span></label>
+                        <select id="product" name="product" class="form-control" required>
+                            <option value="" disabled selected>Select a product...</option>
+                            <option value="ErgoDesk Pro">ErgoDesk Pro</option>
+                            <option value="StandDesk Elite">StandDesk Elite</option>
+                            <option value="AirMesh Chair">AirMesh Chair</option>
+                            <option value="LumbarPro Chair">LumbarPro Chair</option>
+                            <option value="Monitor Riser XL">Monitor Riser XL</option>
+                            <option value="CableBox Organizer">CableBox Organizer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" class="form-control" required placeholder="Bangalore">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="units">Number of Units Needed</label>
+                        <input type="number" id="units" name="units" class="form-control" min="1" placeholder="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="details">Any other details?</label>
+                        <textarea id="details" name="details" class="form-control" placeholder="Tell us more about your requirements..."></textarea>
+                    </div>
+
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>WorkNest Interiors</h3>
+                <p>Designed for professionals, by professionals.</p>
+                <p style="margin-top: 1rem;">Bangalore, India</p>
+                <p>Email: <a href="mailto:info@worknest.in">info@worknest.in</a></p>
+                <p>Instagram: <a href="placeholder.html">@worknestinteriors</a></p>
+            </div>
+            <div class="footer-links">
+                <h4 style="color: #fff; margin-bottom: 1rem;">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 WorkNest Interiors. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Auto-select product if passed in URL query param (e.g. from Products page "Get a Quote" buttons)
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productParam = urlParams.get('product');
+            if (productParam) {
+                const selectElement = document.getElementById('product');
+                for (let i = 0; i < selectElement.options.length; i++) {
+                    if (selectElement.options[i].value === productParam) {
+                        selectElement.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        });
+
+        // Form Submission Handling
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    form.style.display = 'none';
+                    successMessage.style.display = 'block';
+                } else {
+                    alert('There was a problem submitting your inquiry. Please try again.');
+                }
+            } catch (error) {
+                alert('Could not connect to the server. Please ensure the backend is running.');
+            }
+        });
+    </script>
+</body>
+</html>
